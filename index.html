@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Info Trans Banjarbakula</title>
+<meta name="claude:search" content="Prototipe website informasi layanan bus Trans Banjarbakula: peta jaringan skematik, kartu koridor, halaman detail rute dan halte, pencarian halte, tarif dan cara bayar, integrasi dengan bus lain, pengumuman, FAQ, dan kontak. Bernuansa hijau-kuning dengan ilustrasi bus di halte tepi sungai. Mirip situs informasi angkutan umum kota seperti Transport for Jakarta.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--hero:light-dark(#0d6b37,#0a3d21);--y:#f5c20b;--bg:light-dark(#ffffff,#0f1411);--bg2:light-dark(#f2f6f1,#151d17);--card:light-dark(#ffffff,#18211b);--ink:light-dark(#121a14,#edf2ee);--mut:light-dark(#4a594f,#a7b6ab);--line:light-dark(#d8dfda,#2b362f);--hd:'Archivo',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--hd);font-stretch:110%;font-weight:800;line-height:1.05;margin:0 0 .45em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}p{margin:0 0 1em}a{color:inherit}svg{max-width:100%}
+.band{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}.mut{color:var(--mut)}.small{font-size:14px}
+.btn,button{font:600 16px/1 'Plus Jakarta Sans',sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.badge{display:inline-grid;place-items:center;min-width:44px;height:30px;padding:0 8px;border-radius:8px;color:#fff;font:800 15px/1 var(--hd);font-stretch:110%}
+body.tanda .cek{background:color-mix(in srgb,var(--y) 42%,transparent);box-shadow:0 2px 0 var(--y);border-radius:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="tanda">
+
+<style>
+.note{background:var(--y);color:#1d1a00;font-size:15px;padding:9px max(5vw,16px)}
+.note a{font-weight:700}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px/1.1 var(--hd);font-stretch:110%;flex:none}
+.logo small{display:block;font:500 13px/1.3 'Plus Jakarta Sans',sans-serif;color:var(--mut)}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav a{flex:none;padding:12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{background:var(--bg2)}
+@media(max-width:860px){.hd{flex-wrap:wrap;gap:4px}nav{width:100%;margin:0}nav a{padding:10px}}
+</style>
+<div class="note"><div class="wrap"><b>Info terbaru:</b> dua bus listrik tambahan ditargetkan melayani penumpang mulai Desember 2026. <a href="#pengumuman">Lihat pengumuman</a></div></div>
+<header><div class="hd wrap">
+  <a class="logo" href="#beranda"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0d6b37"/><rect x="7" y="9" width="26" height="19" rx="5" fill="#f5c20b"/><rect x="10" y="12" width="20" height="8" rx="2" fill="#0d6b37"/><rect x="7" y="23" width="26" height="3" fill="#0d6b37" opacity=".35"/><circle cx="13" cy="29" r="3.4" fill="#fff"/><circle cx="27" cy="29" r="3.4" fill="#fff"/></svg><span>Info Trans Banjarbakula<small>Prototipe informasi layanan bus</small></span></a>
+  <nav aria-label="Menu utama"><a href="#peta">Peta</a><a href="#koridor">Koridor</a><a href="#jadwal">Jadwal</a><a href="#tarif">Tarif</a><a href="#integrasi">Integrasi</a><a href="#pengumuman">Pengumuman</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav>
+</div></header>
+
+<main id="home">
+<style>
+.hero{background:var(--hero);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(20px,4vw,52px);align-items:center}
+.hero h1{font-size:clamp(34px,5.2vw,52px)}
+.lead{font-size:17px;max-width:33em;color:#e2eee5}
+.cari{position:relative;margin:24px 0 12px;max-width:540px}
+.cari label{display:block;font-weight:700;margin-bottom:8px}
+.cari input{width:100%;font:16px 'Plus Jakarta Sans',sans-serif;padding:0 16px;min-height:54px;border-radius:12px;border:0;background:#fff;color:#111}
+.hasil{position:absolute;left:0;right:0;top:100%;margin:6px 0 0;padding:6px;list-style:none;background:var(--card);color:var(--ink);border-radius:12px;box-shadow:0 14px 34px #0006;z-index:5;max-height:330px;overflow:auto}
+.hasil li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-radius:8px}
+.hasil li:hover{background:var(--bg2)}.hasil .bs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.hasil .bs a{text-decoration:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border-width:1px;border-color:#ffffff70;font-size:15px;padding:0 14px}
+.chips button:hover{background:#ffffff18}
+.stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border-top:2px solid #ffffff3a;padding-top:20px}
+.stats b{display:block;font:800 clamp(24px,3vw,34px)/1 var(--hd);font-stretch:110%;color:var(--y);margin-bottom:6px}
+.stats span{font-size:14px;color:#d4e6d8;display:block;line-height:1.35}
+.proto{grid-column:1/-1;margin:-8px 0 0;font-size:14px;color:#d4e6d8;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.proto button{min-height:44px;font-size:14px;border-width:1px;border-color:#ffffff70}
+.ilus{width:100%;height:auto;display:block;border-radius:22px}
+.ilus .s1{stop-color:light-dark(#ffd9a0,#0c1f30)}.ilus .s2{stop-color:light-dark(#fff3dc,#27465c)}
+.ilus .sun{fill:light-dark(#ffb52e,#f2efd8)}.ilus .halo{fill:light-dark(#ffe2a6,#3a5a70)}
+.ilus .far{fill:light-dark(#b7cbbd,#2f4a45)}.ilus .far2{fill:light-dark(#98b3a2,#284039)}
+.ilus .r1{stop-color:light-dark(#7fb6c4,#1d3d4c)}.ilus .r2{stop-color:light-dark(#4f8fa1,#12293a)}
+.ilus .road{fill:light-dark(#4b5350,#202624)}.ilus .curb{fill:light-dark(#d9d4c6,#5d6360)}.ilus .walk{fill:light-dark(#e9e2cf,#3c423f)}
+.ilus .tree{fill:light-dark(#2e8a4e,#1d5a36)}.ilus .tree2{fill:light-dark(#1f6e3b,#16472b)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.ilus{order:-1;max-height:48vh;object-fit:cover}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="hero band" id="beranda"><div class="wrap">
+  <div>
+    <h1>Info layanan Trans Banjarbakula</h1>
+    <p class="lead">Rute, halte, jam operasional, dan tarif bus Trans Banjarbakula yang melayani Banjarmasin, Banjarbaru, Kabupaten Banjar, Barito Kuala, dan Tanah Laut.</p>
+    <div class="cari">
+      <label for="q">Cari halte atau tujuan</label>
+      <input id="q" type="search" placeholder="Contoh: Siring, Martapura, Pelaihari" autocomplete="off" aria-controls="hasil">
+      <ul class="hasil" id="hasil" hidden></ul>
+    </div>
+    <div class="chips" aria-label="Pencarian cepat"><button type="button" data-q="Siring">Siring 0 Km</button><button type="button" data-q="KM 6">Terminal KM 6</button><button type="button" data-q="Martapura">Martapura</button><button type="button" data-q="Pelaihari">Pelaihari</button><button type="button" data-q="Anjir">Anjir Muara</button></div>
+  </div>
+  <svg class="ilus" viewBox="0 0 640 420" role="img" aria-label="Ilustrasi bus Trans Banjarbakula hijau-kuning berhenti di Halte Taman Siring 0 Km, dengan latar Sungai Martapura, menara pandang, dan masjid">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="s1"/><stop offset="1" class="s2"/></linearGradient>
+      <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="r1"/><stop offset="1" class="r2"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6c9fb2"/><stop offset="1" stop-color="#1b3442"/></linearGradient>
+    </defs>
+    <rect width="640" height="420" fill="url(#sky)"/>
+    <circle cx="96" cy="74" r="56" class="halo" opacity=".7"/><circle cx="96" cy="74" r="30" class="sun"/>
+    <g fill="#fff" opacity=".55"><ellipse cx="300" cy="70" rx="46" ry="12"/><ellipse cx="332" cy="62" rx="30" ry="12"/><ellipse cx="520" cy="96" rx="40" ry="10"/></g>
+    <g class="far">
+      <rect x="0" y="214" width="640" height="38"/>
+      <rect x="128" y="166" width="30" height="86"/><path d="M120 170L143 136L166 170z"/><path d="M126 196L143 180L160 196z"/><rect x="141" y="124" width="4" height="14"/>
+      <path d="M376 240a54 50 0 0 1 108 0z"/><rect x="366" y="236" width="128" height="16"/><rect x="428" y="180" width="4" height="12"/>
+      <rect x="344" y="164" width="9" height="88"/><path d="M341 166L348.5 146L356 166z"/><rect x="507" y="164" width="9" height="88"/><path d="M504 166L511.5 146L519 166z"/>
+    </g>
+    <g class="far2"><rect x="20" y="200" width="56" height="52"/><rect x="200" y="206" width="70" height="46"/><rect x="560" y="196" width="64" height="56"/><rect x="280" y="222" width="40" height="30"/></g>
+    <rect y="250" width="640" height="34" fill="url(#riv)"/>
+    <g stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"><path d="M30 262h40M470 270h56M590 260h30M150 276h30"/></g>
+    <path d="M520 266q36 9 72 0l-8 8q-28 5 -56 0z" fill="#7a4a24"/><path d="M545 262h10v-12l-10 12z" fill="#f5c20b"/>
+    <rect y="284" width="640" height="12" class="walk"/>
+    <circle cx="612" cy="236" r="34" class="tree"/><circle cx="596" cy="252" r="22" class="tree2"/><rect x="608" y="256" width="7" height="40" fill="#5b3b22"/>
+    <rect y="296" width="640" height="124" class="road"/>
+    <g fill="#f4f1e4" opacity=".8"><rect x="20" y="398" width="60" height="6" rx="3"/><rect x="140" y="398" width="60" height="6" rx="3"/><rect x="260" y="398" width="60" height="6" rx="3"/><rect x="380" y="398" width="60" height="6" rx="3"/><rect x="500" y="398" width="60" height="6" rx="3"/></g>
+    <rect x="424" y="336" width="216" height="12" class="curb"/>
+    <path d="M430 204H632L622 219H440z" fill="#f5c20b"/><rect x="440" y="219" width="182" height="6" fill="#0d6b37"/>
+    <rect x="452" y="225" width="7" height="111" fill="#2d3a33"/><rect x="606" y="225" width="7" height="111" fill="#2d3a33"/>
+    <rect x="459" y="232" width="147" height="70" fill="#d6eef4" opacity=".35"/>
+    <rect x="468" y="236" width="128" height="36" rx="4" fill="#0d6b37"/>
+    <text x="478" y="251" fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="11">HALTE</text>
+    <text x="478" y="265" fill="#f5c20b" font-family="Archivo,sans-serif" font-weight="800" font-size="11.5">TAMAN SIRING 0 KM</text>
+    <rect x="474" y="300" width="112" height="8" rx="2" fill="#2d3a33"/><rect x="482" y="308" width="5" height="28" fill="#2d3a33"/><rect x="574" y="308" width="5" height="28" fill="#2d3a33"/>
+    <ellipse cx="226" cy="366" rx="200" ry="9" fill="#000" opacity=".25"/>
+    <rect x="150" y="203" width="124" height="14" rx="6" fill="#0a5229"/>
+    <rect x="36" y="214" width="376" height="122" rx="18" fill="#12803f"/>
+    <rect x="48" y="214" width="352" height="6" rx="3" fill="#39ad66"/>
+    <path d="M36 300H412V318a18 18 0 0 1-18 18H54a18 18 0 0 1-18-18z" fill="#0b5f2d"/>
+    <path d="M36 268H128L102 292H36z" fill="#f5c20b"/><rect x="36" y="290" width="376" height="11" fill="#f5c20b"/>
+    <rect x="54" y="228" width="292" height="48" rx="6" fill="url(#glass)"/>
+    <g fill="#12803f"><rect x="110" y="228" width="6" height="48"/><rect x="170" y="228" width="6" height="48"/><rect x="228" y="228" width="6" height="48"/><rect x="288" y="228" width="6" height="48"/></g>
+    <path d="M362 226H397q11 0 12 12V288H362z" fill="url(#glass)"/>
+    <rect x="326" y="230" width="30" height="96" rx="3" fill="url(#glass)" stroke="#0b5f2d" stroke-width="3"/><path d="M341 232V324" stroke="#0b5f2d" stroke-width="2"/>
+    <path d="M64 234h26l-14 38H50z" fill="#fff" opacity=".16"/><path d="M372 232h14l-10 50h-12z" fill="#fff" opacity=".18"/>
+    <rect x="236" y="233" width="86" height="17" rx="2" fill="#151515"/><text x="242" y="245.5" fill="#ffb300" font-family="Archivo,sans-serif" font-weight="700" font-size="10.5">1B  SIRING 0 KM</text>
+    <text x="153" y="325" fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="11.5">TRANS BANJARBAKULA</text>
+    <rect x="401" y="294" width="10" height="10" rx="2" fill="#fff6c2"/><path d="M411 232h8v22h-5" fill="none" stroke="#1d2b23" stroke-width="3"/>
+    <path d="M78 336a34 34 0 0 1 68 0z" fill="#0c2414"/><path d="M296 336a34 34 0 0 1 68 0z" fill="#0c2414"/>
+    <circle cx="112" cy="340" r="25" fill="#1a1a1a"/><circle cx="112" cy="340" r="10" fill="#a3aca8"/><circle cx="330" cy="340" r="25" fill="#1a1a1a"/><circle cx="330" cy="340" r="10" fill="#a3aca8"/>
+    <circle cx="26" cy="244" r="30" class="tree"/><rect x="22" y="262" width="7" height="34" fill="#5b3b22"/>
+  </svg>
+  <div class="stats">
+      <div><b>6</b><span>koridor: 1A, 1B, 1EV, 2, 3, 4</span></div>
+      <div><b>462,24 km</b><span>panjang lintasan</span></div>
+      <div><b>292</b><span>halte</span></div>
+      <div><b>Rp5.000</b><span>sekali naik</span></div>
+    </div>
+  <p class="proto">Prototipe hasil magang. Data bertanda kuning masih sementara. <button type="button" id="tanda" aria-pressed="true">Sembunyikan tanda data sementara</button></p>
+</div></section>
+
+<style>
+.peta{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px}
+.peta svg{display:block;width:100%;min-width:760px;height:auto}
+.peta text{font:600 15px 'Plus Jakarta Sans',sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.peta .tm{font-size:13px;font-weight:500;fill:var(--mut)}
+.peta .ln{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;transition:stroke-width .15s}
+.peta a:hover .ln,.peta a:focus .ln{stroke-width:12}
+.peta .st{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.peta .bd text{fill:#fff;stroke:none;font:800 13px var(--hd);text-anchor:middle}
+.peta .dk text{fill:#1a1200}
+.geser{display:none}@media(max-width:800px){.geser{display:block}}
+.peta-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px}
+</style>
+<section class="band" id="peta"><div class="wrap">
+  <div class="peta-head"><h2>Peta jaringan</h2><p class="mut">Ketuk garis atau label koridor untuk melihat rute dan haltenya.<span class="geser small">Geser peta ke samping untuk melihat seluruh jaringan.</span></p></div>
+  <div class="peta scroll">
+    <svg viewBox="0 0 1000 470" role="img" aria-label="Peta skematik jaringan Trans Banjarbakula: koridor 1A dan 1B dari Taman Siring 0 Km ke Martapura, koridor 1EV dan 2 di lintas Banjarmasin–Banjarbaru, koridor 3 ke Anjir Muara, koridor 4 ke Pelaihari">
+      <a href="#koridor-3" aria-label="Koridor 3"><path class="ln" stroke="#0f9488" d="M320 226V150L258 92H70"/><g class="bd"><rect x="88" y="82" width="34" height="20" rx="6" fill="#0f9488"/><text x="105" y="96.5">3</text></g></a>
+      <a href="#koridor-4" aria-label="Koridor 4"><path class="ln" stroke="#9b5a1a" d="M560 268V330L638 408H900"/><g class="bd"><rect x="818" y="398" width="34" height="20" rx="6" fill="#9b5a1a"/><text x="835" y="412.5">4</text></g></a>
+      <a href="#koridor-1ev" aria-label="Koridor 1EV"><path class="ln" stroke="#0b84c6" d="M320 262H770"/><g class="bd"><rect x="508" y="252" width="44" height="20" rx="6" fill="#0b84c6"/><text x="530" y="266.5">1EV</text></g></a>
+      <a href="#koridor-2" aria-label="Koridor 2"><path class="ln" stroke="#7b3fbf" d="M80 252H700"/><g class="bd"><rect x="463" y="242" width="34" height="20" rx="6" fill="#7b3fbf"/><text x="480" y="256.5">2</text></g></a>
+      <a href="#koridor-1b" aria-label="Koridor 1B"><path class="ln" stroke="#f08a00" d="M80 242H920"/><g class="bd dk"><rect x="413" y="232" width="34" height="20" rx="6" fill="#f08a00"/><text x="430" y="246.5">1B</text></g></a>
+      <a href="#koridor-1a" aria-label="Koridor 1A"><path class="ln" stroke="#d7261e" d="M80 232H920"/><g class="bd"><rect x="363" y="222" width="34" height="20" rx="6" fill="#d7261e"/><text x="380" y="236.5">1A</text></g></a>
+      <g>
+        <rect class="st" x="72" y="224" width="16" height="46" rx="8"/><rect class="st" x="192" y="224" width="16" height="36" rx="8"/>
+        <rect class="st" x="310" y="222" width="20" height="50" rx="10" stroke-width="3.5"/><rect class="st" x="550" y="222" width="20" height="50" rx="10" stroke-width="3.5"/>
+        <rect class="st" x="762" y="224" width="16" height="46" rx="8"/><rect class="st" x="912" y="224" width="16" height="26" rx="8"/>
+        <circle class="st" cx="700" cy="252" r="7" stroke="#7b3fbf" stroke-width="3"/>
+        <circle class="st" cx="320" cy="170" r="7" stroke="#0f9488" stroke-width="3"/><circle class="st" cx="258" cy="92" r="7" stroke="#0f9488" stroke-width="3"/><circle class="st" cx="170" cy="92" r="7" stroke="#0f9488" stroke-width="3"/><circle class="st" cx="70" cy="92" r="9" stroke-width="3"/>
+        <circle class="st" cx="680" cy="408" r="7" stroke="#9b5a1a" stroke-width="3"/><circle class="st" cx="770" cy="408" r="7" stroke="#9b5a1a" stroke-width="3"/><circle class="st" cx="900" cy="408" r="9" stroke-width="3"/>
+      </g>
+      <text x="80" y="194" text-anchor="middle">Taman Siring</text><text x="80" y="212" text-anchor="middle">0 Km</text>
+      <text class="tm" x="80" y="296" text-anchor="middle">Transit ke</text><text class="tm" x="80" y="312" text-anchor="middle">Trans Banjarmasin</text>
+      <text x="200" y="212" text-anchor="middle">RSUD Ulin</text>
+      <text x="320" y="298" text-anchor="middle">Terminal Induk</text><text x="320" y="316" text-anchor="middle">KM 6</text><text class="tm" x="320" y="334" text-anchor="middle">Transit Trans Banjarmasin</text>
+      <text x="545" y="194" text-anchor="middle">Terminal Gambut Barakat</text><text x="545" y="212" text-anchor="middle">KM 17</text>
+      <text x="700" y="194" text-anchor="middle">Perkantoran</text><text x="700" y="212" text-anchor="middle">Pemprov</text>
+      <text x="770" y="298" text-anchor="middle">Banjarbaru</text><text class="tm" x="770" y="316" text-anchor="middle">Transit ke</text><text class="tm" x="770" y="332" text-anchor="middle">Trans Banjarbaru</text>
+      <text x="918" y="194" text-anchor="middle">Martapura</text><text x="918" y="212" text-anchor="middle" class="tm">Antasan Senor Ilir</text>
+      <text class="tm" x="918" y="280" text-anchor="middle">Transit ke</text><text class="tm" x="918" y="296" text-anchor="middle">Trans Intan</text>
+      <text x="336" y="175">UNISKA, Kayu Tangi</text>
+      <text x="258" y="78" text-anchor="middle">Handil Bakti</text><text x="170" y="122" text-anchor="middle">UMB Karsayuda</text>
+      <text x="40" y="58">Anjir Muara</text><text class="tm" x="40" y="75">Masjid Al Mukarram</text>
+      <text x="672" y="440" text-anchor="middle">Liang Anggang</text><text x="770" y="440" text-anchor="middle">Bati-Bati</text>
+      <text x="900" y="440" text-anchor="middle">Terminal H. Sumarsono</text><text class="tm" x="900" y="458" text-anchor="middle">Pelaihari</text>
+    </svg>
+  </div>
+  <p class="small mut" style="margin-top:12px">Peta skematik, tidak berskala. Garis menunjukkan halte utama; daftar halte lengkap ada di halaman tiap koridor. Koridor 1EV berangkat dari Gambut Barakat ke Terminal Induk KM 6, lalu ke Unlam Banjarbaru dan kembali ke Gambut Barakat, berhenti di halte Koridor 1A dan 1B.</p>
+</div></section>
+
+<style>
+#koridor{background:var(--bg2)}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.kcard{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--card);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.kcard:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0000001f}
+.kcard h3{font-size:19px;font-stretch:100%;line-height:1.25;margin:0}
+.kcard p{margin:0}
+.kcard dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:auto 0 0;border-top:1px solid var(--line);padding-top:12px}
+.kcard dt{font-size:13px;color:var(--mut)}.kcard dd{margin:0;font-weight:700;font-size:15px}
+.more{font-weight:700;color:light-dark(#0d6b37,#7fd6a0)}
+</style>
+<section class="band" id="koridor"><div class="wrap">
+  <h2>Koridor layanan</h2>
+  <p class="mut" style="max-width:46em">Enam koridor menghubungkan Banjarmasin, Banjarbaru, Martapura, Barito Kuala, dan Tanah Laut. Pilih koridor untuk melihat halte utama, jam operasional, dan catatan layanan.</p>
+  <div class="kgrid" id="kgrid"></div>
+</div></section>
+
+<style>
+#jadwal .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 28px;border-top:2px solid var(--ink)}
+.brow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.bfrom{font-size:15px;color:var(--mut)}.bnext{text-align:right}.bnext b{font:800 26px/1 var(--hd);color:light-dark(#0d6b37,#7fd6a0)}.bnext small{display:block;font-size:13px;color:var(--mut)}
+</style>
+<section class="band" id="jadwal"><div class="wrap">
+  <h2>Keberangkatan berikutnya</h2>
+  <p class="mut" style="max-width:46em">Waktu bus berangkat dari terminal awal tiap koridor, dihitung dari jam di perangkat Anda. Ketuk satu baris untuk melihat jadwal lengkapnya.</p>
+  <div class="bgrid" id="board"></div>
+</div></section>
+
+<style>
+.tarif{background:var(--y);color:#1d1a00}
+.tarif .mut{color:#4a4200}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:8px 0 36px}
+.tg b{display:block;font:800 clamp(38px,5vw,56px)/1 var(--hd);font-stretch:110%;margin-bottom:8px}
+.tg div{border-top:3px solid #1d1a00;padding-top:14px}
+.tcols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.pay li{background:#fff;color:#1d1a00;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#1d1a00;color:var(--y);font:800 16px var(--hd)}
+.rules{margin:0;padding-left:20px}.rules li{margin-bottom:6px}
+.tarif .cek{background:#fff8;box-shadow:0 2px 0 #1d1a00}
+@media(max-width:760px){.tg,.tcols{grid-template-columns:minmax(0,1fr)}.tg{gap:16px}}
+</style>
+<section class="band tarif" id="tarif"><div class="wrap">
+  <h2>Tarif dan cara bayar</h2>
+  <div class="tg">
+    <div><b>Rp5.000</b>sekali naik, berlaku di semua koridor.</div>
+    <div><b>Rp2.000</b>tarif khusus pelajar dan mahasiswa, lansia, serta penyandang disabilitas. Daftar dulu di Terminal Induk KM 6 dengan KTP atau KK.</div>
+    <div><b>90 menit</b>Tarif Papadaan: pindah antara Trans Banjarbakula dan Trans Banjarmasin dalam 90 menit cukup bayar sekali.</div>
+  </div>
+  <div class="tcols">
+    <div>
+      <h3>Langkah naik bus</h3>
+      <ol class="steps">
+        <li><span>Tunggu bus di halte Trans Banjarbakula dan cocokkan kode koridor pada papan di bus.</span></li>
+        <li><span>Siapkan kartu uang elektronik atau aplikasi pembayaran QRIS.</span></li>
+        <li><span>Bayar saat naik dengan menempelkan kartu atau memindai QRIS. Pengemudi tidak menerima uang tunai.</span></li>
+        <li><span class="cek">Saat pindah ke Trans Banjarmasin, gunakan kartu yang sama dalam 90 menit agar tidak membayar lagi.</span></li>
+      </ol>
+    </div>
+    <div>
+      <h3>Alat bayar yang diterima</h3>
+      <ul class="pay"><li>e-Money</li><li>Flazz</li><li>TapCash</li><li>BRIZZI</li><li>QRIS</li></ul>
+      <p class="small mut">Pembayaran hanya nontunai.</p>
+      <h3>Cara daftar tarif khusus Rp2.000</h3>
+      <ol class="steps" style="margin-bottom:24px">
+        <li><span>Pastikan Anda termasuk penerima: pelajar atau mahasiswa, lansia, atau penyandang disabilitas.</span></li>
+        <li><span>Datang ke kantor Dishub Kalsel di Terminal Induk KM 6, Banjarmasin.</span></li>
+        <li><span>Tunjukkan KTP atau Kartu Keluarga. Petugas terminal membantu proses pendaftaran.</span></li>
+        <li><span>Setelah terdaftar, bayar Rp2.000 setiap naik bus Trans Banjarbakula.</span></li>
+      </ol>
+      <p class="small mut">Sumber: Kalsel Media Center (Diskominfo Kalsel), 6 Juli 2023; tarif khusus berlaku sejak 1 Juli 2023. <span class="cek">Pastikan prosedur ini masih berlaku, termasuk apakah kartu pembayaran perlu didaftarkan.</span></p>
+      <h3>Aturan di dalam bus</h3>
+      <ul class="rules"><li>Dilarang makan dan minum.</li><li>Dilarang membawa hewan peliharaan.</li><li>Jangan berdiri menghalangi jendela.</li><li>Jangan menahan pintu otomatis.</li></ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.igrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.icard{border:1px solid var(--line);border-radius:18px;padding:20px;background:var(--card)}
+.icard h3{font-size:19px;font-stretch:100%;margin-bottom:8px}
+.icard ul{margin:8px 0 0;padding-left:18px}.icard li{margin-bottom:4px}
+@media(max-width:860px){.igrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="integrasi"><div class="wrap">
+  <h2>Pindah ke layanan lain</h2>
+  <p class="mut" style="max-width:46em">Trans Banjarbakula terhubung dengan bus kota dan angkutan pengumpan (<i>feeder</i>) di beberapa titik.</p>
+  <div class="igrid">
+    <div class="icard"><h3>Trans Banjarmasin</h3><p>Bus kota Banjarmasin. Berlaku Tarif Papadaan: pindah dalam 90 menit cukup bayar sekali, Rp5.000.</p><p class="small mut">Halte bersama: Taman Siring 0 Km, Polresta, Dekranasda Pal 5, dan Terminal Induk KM 6</p></div>
+    <div class="icard"><h3>Trans Intan</h3><p>Angkutan pengumpan Kabupaten Banjar di sekitar Martapura dengan empat rute:</p>
+      <ul class="small"><li>A1: Jl. A. Yani Martapura (sekitar SMP Negeri 1 Martapura)–Pondok Pesantren Darul Hijrah Putra, Cindai Alus</li><li>A2: Alun-alun Ratu Zaleha–Simpang 3 Bincau</li><li>A3: Simpang 3 Bincau–Karang Intan (dekat Terminal Pasar Karang Intan)</li><li>A4: Simpang 3 Bincau–Jl. Sekumpul (SMK Negeri 1 Martapura)–Pasar Martapura, dekat alun-alun</li></ul>
+      <p class="small mut" style="margin-top:8px">Titik pindah: Alun-alun Ratu Zaleha, Martapura (halte Koridor 1B dan awal rute A2)</p></div>
+    <div class="icard"><h3>Trans Banjarbaru</h3><p>Angkutan pengumpan Kota Banjarbaru melayani kawasan permukiman di sekitar lintasan Trans Banjarbakula.</p><p class="small mut">Titik pindah: Terminal Simpang Empat Banjarbaru dan Masjid Hajjah Nuriyah (halte Koridor 1A dan 1B), serta KM 0 Banjarbaru (halte Koridor 1B). <span class="cek">Rute menunggu data Dinas.</span></p></div>
+  </div>
+</div></section>
+
+<style>
+#kinerja{background:var(--bg2)}
+.kin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}
+.kfig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.kfig b{display:block;font:800 clamp(30px,4vw,44px)/1 var(--hd);font-stretch:110%;color:light-dark(#0d6b37,#7fd6a0);margin-bottom:6px}
+.kfig span{font-size:15px;color:var(--mut)}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;margin-bottom:10px;font-size:15px}
+.bar i{display:block;height:20px;border-radius:5px;background:light-dark(#0d6b37,#3fae6c)}
+.bar:first-child i{background:var(--y)}
+.bar b{text-align:right}
+@media(max-width:860px){.kin{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="kinerja"><div class="wrap">
+  <h2>Lebih dari 2 juta perjalanan hingga Oktober 2026</h2>
+  <div class="kin">
+    <div class="kfig">
+      <div><b>2.049.851</b><span>penumpang, Januari–Oktober 2026</span></div>
+      <div><b>6.743</b><span>penumpang per hari, rata-rata</span></div>
+      <div><b>37%</b><span>rata-rata tingkat keterisian bus (<i>load factor</i>), dari penumpang di dalam bus tiap ruas, survei Oktober 2026</span></div>
+      <div><b>239.250</b><span>penumpang pada Oktober 2026, bulan tersibuk</span></div>
+    </div>
+    <div>
+      <h3>Porsi layanan menurut wilayah</h3>
+      <div id="bars"></div>
+      <p class="small mut">Sumber: ANTARA Kalsel, 24 November 2026, mengutip data Dinas Perhubungan Provinsi Kalimantan Selatan.</p>
+      <h3 style="margin-top:28px">Load factor per koridor</h3>
+      <div class="bar"><span>Koridor 1B</span><i style="width:49.3%"></i><b>49,3%</b></div>
+      <div class="bar"><span>Koridor 1A</span><i style="width:44.3%"></i><b>44,3%</b></div>
+      <div class="bar"><span>Koridor 2</span><i style="width:29.7%"></i><b>29,7%</b></div>
+      <div class="bar"><span>Koridor 3</span><i style="width:28.3%"></i><b>28,3%</b></div>
+      <div class="bar"><span>Koridor 4</span><i style="width:27.1%"></i><b>27,1%</b></div>
+      <p class="small mut">Lebar batang dari 0 sampai 100%. Load factor dihitung dari jumlah penumpang di dalam bus pada tiap ruas (naik dikurangi turun), dirata-rata menurut panjang ruas untuk arah berangkat dan pulang. Sumber: survei dinamis Tim PKL Provinsi Kalimantan Selatan, Oktober 2026, rata-rata ritase jam sibuk pagi, siang, dan sore. Koridor 1EV belum disurvei.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.plist{display:grid;gap:0;border-top:2px solid var(--ink)}
+.pitem{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.pitem time{font-weight:700;color:light-dark(#0d6b37,#7fd6a0)}
+.pitem h3{font-size:20px;font-stretch:100%;margin-bottom:6px;line-height:1.25}
+.pitem p{margin:0 0 6px;max-width:44em}
+@media(max-width:700px){.pitem{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="pengumuman"><div class="wrap">
+  <h2>Pengumuman</h2>
+  <div class="plist" id="plist"></div>
+</div></section>
+
+<style>
+#faq{background:var(--bg2)}
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:16px 4px;font-weight:700;font-size:17px;min-height:44px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:'+';font:800 22px/1 var(--hd);color:light-dark(#0d6b37,#7fd6a0)}
+.faq details[open] summary::after{content:'–'}
+.faq summary::-webkit-details-marker{display:none}
+.faq details p{padding:0 4px 16px;margin:0;color:var(--mut)}
+</style>
+<section class="band" id="faq"><div class="wrap">
+  <h2>Pertanyaan yang sering diajukan</h2>
+  <div class="faq" id="faqs"></div>
+</div></section>
+</main>
+
+<main id="detail" hidden></main>
+
+<style>
+footer{background:var(--hero);color:#fff}
+.fgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+footer h2{color:#fff}
+footer dl{margin:0;display:grid;gap:12px}
+footer dt{font-size:14px;color:#cfe3d4}footer dd{margin:0;font-weight:600}
+footer .cek{color:#fff}
+.src{margin:0;padding-left:18px;font-size:14px;color:#d9eadd}.src li{margin-bottom:6px}
+.fbot{margin-top:36px;padding-top:16px;border-top:1px solid #ffffff3a;font-size:14px;color:#cfe3d4}
+@media(max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band" id="kontak"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <h2>Kontak dan pengaduan</h2>
+      <dl>
+        <div><dt>Pengelola layanan</dt><dd>Dinas Perhubungan Provinsi Kalimantan Selatan, melalui UPTD Terminal Tipe B dan Trans Perkotaan</dd></div>
+        <div><dt>Alamat kantor</dt><dd>Jl. A. Yani Km. 30, Kel. Guntung Payung, Kec. Landasan Ulin, Kota Banjarbaru, Kalimantan Selatan 70721</dd></div>
+        <div><dt>Situs Dinas</dt><dd><a href="https://dishubprovkalsel.com">dishubprovkalsel.com</a></dd></div>
+        <div><dt>Nomor pengaduan atau WhatsApp</dt><dd><span class="cek">belum diisi</span></dd></div>
+        <div><dt>Media sosial resmi</dt><dd><span class="cek">belum diisi</span></dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2>Sumber data</h2>
+      <ol class="src">
+        <li><a href="https://kalsel.antaranews.com/berita/546687/trans-banjarbakula-solusi-hemat-mobilitas-warga">ANTARA Kalsel, 24 November 2026</a>: jumlah koridor, panjang lintasan, halte, penumpang, tarif terintegrasi, aturan penumpang</li>
+        <li><a href="https://radarbanjarmasin.jawapos.com/banua/2611240023/bus-listrik-trans-banjarbakula-segera-bertambah-dua-armada-masuk-uji-coba">Radar Banjarmasin, 24 November 2026</a>: bus listrik dan Tarif Papadaan</li>
+        <li><a href="https://p2k.stekom.ac.id/ensiklopedia/Trans_Banjarbakula">Ensiklopedia P2K, Trans Banjarbakula</a>: tabel koridor, jumlah halte, jam operasional, alat bayar</li>
+        <li><a href="https://rm.id/baca-berita/kolom/289322/trans-banjarbakula-mewujudkan-janji-angkutan-publik-yang-modern-di-banua">RM.id, 14 November 2025</a>: panjang lintasan koridor</li>
+        <li><a href="https://www.cnbcindonesia.com/news/20250801120356-4-654218/transportasi-umum-jadi-penyelamat-kantong-warga-banjarmasin">CNBC Indonesia, 1 Agustus 2025</a>: tarif dan pembayaran QRIS</li>
+        <li><a href="https://www.kompas.tv/nasional/631723/angkutan-gratis-untuk-masyarakat-banjar-bupati-harap-mudahkan-akses">Kompas TV</a>: rute Trans Intan</li>
+        <li>Instagram resmi Trans Banjarbakula: jadwal keberangkatan per koridor</li>
+        <li>Survei dinamis dan inventarisasi halte Tim PKL Provinsi Kalimantan Selatan, Oktober 2026: urutan dan lokasi halte, panjang rute, waktu tempuh, armada</li>
+      </ol>
+    </div>
+  </div>
+  <p class="fbot">Prototipe website informasi layanan Trans Banjarbakula, disusun dalam kegiatan magang di Bidang Angkutan Jalan Dinas Perhubungan Provinsi Kalimantan Selatan. Bukan situs resmi. Data per 15 Desember 2026.</p>
+</div></footer>
+
+<style>
+.dhead{background:var(--hero);color:#fff}
+.dhead .badge{min-width:76px;height:56px;font-size:30px;border-radius:14px;margin-bottom:18px}
+.dhead h1{font-size:clamp(30px,4.6vw,48px);max-width:22em}
+.dhead .lead{margin:0}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:16px;font-weight:700;color:#fff}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px;margin-top:28px;border-top:2px solid #ffffff3a;padding-top:18px}
+.kf>div>span{display:block;font-size:14px;color:#d4e6d8}
+.kf b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 var(--hd);font-stretch:105%;color:var(--y);margin-top:4px}
+.kf .cek{color:#fff}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.strip{list-style:none;margin:0 0 12px;padding:0}
+.strip li{position:relative;padding:0 0 26px 40px;font-weight:600;font-size:17px}
+.strip li::before{content:'';position:absolute;left:10px;top:12px;bottom:-12px;width:6px;background:var(--kc)}
+.strip li:last-child::before{display:none}
+.strip li::after{content:'';position:absolute;left:1px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid var(--kc)}
+.strip small{display:block;font-weight:500;font-size:14px;color:var(--mut)}
+.olist{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.olist a{text-decoration:none}
+.jd{margin-bottom:22px}.jfrom{margin:0 0 8px}
+.nx{background:var(--hero);color:#fff;border-radius:14px;padding:14px 16px;margin-bottom:12px;font-size:16px}
+.nx b{font:800 28px/1 var(--hd);color:var(--y);margin:0 4px}.nx span{color:#d4e6d8}.nx small{display:block;margin-top:6px;color:#d4e6d8;font-size:14px}
+.jt{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.jt th,.jt td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.jt th{font-size:13px;color:var(--mut);font-weight:600}
+.jt tr.pr td{background:light-dark(#fde7f3,#3a1d2e)}.jt td small{color:light-dark(#a3196a,#f29ccc);font-size:13px}
+.callout{border-left:4px solid var(--y);background:var(--bg2);padding:14px 16px;border-radius:0 12px 12px 0;margin-bottom:24px}
+@media(max-width:860px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<script>
+{
+const K=[
+ {id:'1a',kode:'1A',warna:'#d7261e',dari:'Terminal Gambut Barakat KM 17',ke:'Halte Antasan Senor Ilir, Martapura',ringkas:'Dari KM 17 menuju Taman Siring 0 Km lebih dulu, lalu kembali lewat KM 17 ke Banjarbaru dan Martapura.',km:66,waktu:125,armada:22,hw:null,jam:'04.45–19.35 WITA',sejak:'16 Maret 2022',c:[],
+  catatan:'Pada jam sibuk pagi, ruas RSUD Ulin–Terminal Induk KM 6 sangat padat dan penumpang sering menunggu dua sampai tiga kedatangan bus. Berangkatlah lebih awal bila memungkinkan. Arah pulang (Antasan Senor Ilir–Gambut Barakat) sekitar 31 km, 42 menit.',
+  stops:[{"n": "Terminal Gambut Barakat", "l": "Jl. A. Yani KM 17"}, {"n": "Gambut A", "l": "Jl. A. Yani KM 15"}, {"n": "Indogrosir", "l": "Jl. A. Yani KM 15"}, {"n": "PT Delta A", "l": "Jl. A. Yani KM 13"}, {"n": "Manarap", "l": "Jl. A. Yani KM 8"}, {"n": "Pasar Ahad", "l": "Jl. A. Yani KM 11"}, {"n": "Terminal Induk KM 6", "l": "Jl. A. Yani KM 6", "x": "Trans Banjarmasin"}, {"n": "Dharma Praja", "l": "Jl. A. Yani KM 5,5"}, {"n": "IAIN Antasari", "l": "Jl. A. Yani KM 4,5"}, {"n": "Polresta", "l": "Jl. A. Yani KM 3,5", "x": "Trans Banjarmasin"}, {"n": "RSUD Ulin A", "l": "Jl. A. Yani / Jl. Lambung Mangkurat"}, {"n": "Pasar Sudimampir", "l": "Jl. Pangeran Antasari"}, {"n": "Taman Siring 0 Km", "l": "Jl. Jend. Sudirman", "x": "Trans Banjarmasin"}, {"n": "RSUD Ulin B", "l": "Jl. A. Yani / Jl. Lambung Mangkurat"}, {"n": "RS Bhayangkara", "l": "Jl. A. Yani KM 3,5"}, {"n": "Jasa Raharja", "l": "Jl. A. Yani KM 4"}, {"n": "Dekranasda Kalsel Pal 5", "l": "Jl. A. Yani KM 5", "x": "Trans Banjarmasin"}, {"n": "Terminal Induk KM 6", "l": "Jl. A. Yani KM 6", "x": "Trans Banjarmasin"}, {"n": "Kecamatan Kertak Anyar", "l": "Jl. A. Yani KM 7"}, {"n": "PT Delta B", "l": "Jl. A. Yani KM 13"}, {"n": "Universitas N.U", "l": "Jl. A. Yani KM 12"}, {"n": "Gambut B", "l": "Jl. A. Yani KM 15"}, {"n": "Terminal Gambut Barakat", "l": "Jl. A. Yani KM 17"}, {"n": "Citra Graha", "l": "Jl. A. Yani KM 18"}, {"n": "Timbangan", "l": "Jl. A. Yani KM 21"}, {"n": "Carsurin", "l": "Jl. A. Yani KM 22"}, {"n": "Polsek Liang Anggang", "l": "Jl. A. Yani KM 22,5"}, {"n": "Masjid Al Muhtadien", "l": "Jl. A. Yani KM 23"}, {"n": "Air Nav", "l": "Jl. A. Yani KM 23,5"}, {"n": "Bina Putra", "l": "Jl. A. Yani KM 24"}, {"n": "SDN Brimob", "l": "Jl. A. Yani KM 31"}, {"n": "Hajjah Nuriyah", "l": "Jl. A. Yani KM 32", "x": "Trans Banjarbaru"}, {"n": "RO Ulin Pal 33", "l": "Jl. A. Yani KM 33"}, {"n": "STIMIK Banjarbaru", "l": "Jl. A. Yani KM 33,5"}, {"n": "Minggu Raya", "l": "Jl. A. Yani KM 34,5"}, {"n": "FK ULM", "l": "Jl. A. Yani KM 36"}, {"n": "Terminal Simpang Empat Banjarbaru", "l": "Jl. A. Yani KM 36,5", "x": "Trans Banjarbaru"}, {"n": "SMPN 3 MTP", "l": "Jl. A. Yani KM 38"}, {"n": "Dekranasda", "l": "Jl. A. Yani KM 38,5"}, {"n": "Sekumpul", "l": "Jl. A. Yani KM 39"}, {"n": "SMPN 1 MTP", "l": "Jl. A. Yani KM 39,5"}, {"n": "Pemda Kab Banjar", "l": "Jl. A. Yani KM 40"}, {"n": "Masjid Agung Al Karomah", "l": "Jl. A. Yani, Martapura"}, {"n": "Berlian", "l": "Jl. A. Yani, Martapura"}, {"n": "Antasan Senor Ilir", "l": "Jl. A. Yani, Martapura"}]},
+ {id:'1b',kode:'1B',warna:'#f08a00',tx:'#1a1200',dari:'Terminal Gambut Barakat KM 17',ke:'Taman Siring 0 Km',ringkas:'Dari KM 17 menuju Banjarbaru dan Martapura lebih dulu, lalu kembali lewat KM 17 ke Taman Siring 0 Km.',km:76,waktu:141,armada:22,hw:null,jam:'04.45–19.30 WITA',sejak:'15 Februari 2022',c:[],
+  catatan:'Koridor 1B adalah kebalikan pola 1A: Martapura dilayani lebih dulu, Banjarmasin belakangan. Di Martapura, bus berputar lewat Alun-alun Ratu Zaleha. Arah pulang (Siring–Gambut Barakat) sekitar 18 km, 37 menit.',
+  stops:[{"n": "Terminal Gambut Barakat", "l": "Jl. A. Yani KM 17"}, {"n": "Citra Graha A", "l": "Jl. A. Yani KM 18"}, {"n": "Timbangan A", "l": "Jl. A. Yani KM 21"}, {"n": "Carsurin", "l": "Jl. A. Yani KM 22"}, {"n": "Polsek Liang Anggang A", "l": "Jl. A. Yani KM 22,5"}, {"n": "Masjid Al Muhtadien", "l": "Jl. A. Yani KM 23"}, {"n": "Air Nav", "l": "Jl. A. Yani KM 23,5"}, {"n": "Bina Putra A", "l": "Jl. A. Yani KM 24"}, {"n": "SDN Brimob", "l": "Jl. A. Yani KM 31"}, {"n": "Hajjah Nuriyah", "l": "Jl. A. Yani KM 32", "x": "Trans Banjarbaru"}, {"n": "RO Ulin Pal 33 A", "l": "Jl. A. Yani KM 33"}, {"n": "STIMIK Banjarbaru A", "l": "Jl. A. Yani KM 33,5"}, {"n": "Minggu Raya", "l": "Jl. A. Yani KM 34,5"}, {"n": "FK ULM", "l": "Jl. A. Yani KM 36"}, {"n": "Terminal Simpang Empat Banjarbaru", "l": "Jl. A. Yani KM 36,5", "x": "Trans Banjarbaru"}, {"n": "SMPN 3 MTP", "l": "Jl. A. Yani KM 38"}, {"n": "Dekranasda", "l": "Jl. A. Yani KM 38,5"}, {"n": "Sekumpul A", "l": "Jl. A. Yani KM 39"}, {"n": "SMPN 1 MTP", "l": "Jl. A. Yani KM 39,5"}, {"n": "Pemda Kab Banjar", "l": "Jl. A. Yani KM 40"}, {"n": "Masjid Agung Al Karomah A", "l": "Jl. A. Yani, Martapura"}, {"n": "Berlian", "l": "Jl. A. Yani, Martapura"}, {"n": "Antasan Senor Ilir", "l": "Jl. A. Yani, Martapura"}, {"n": "TK Assalam", "l": "Jl. A. Yani, Martapura"}, {"n": "Masjid Agung Al Karomah B", "l": "Jl. A. Yani, Martapura"}, {"n": "Alun alun Ratu Zaleha", "l": "Jl. A. Yani, Martapura", "x": "Trans Intan (rute A2)"}, {"n": "MTS Pangeran Antasari", "l": "Jl. A. Yani KM 39,5"}, {"n": "Sekumpul B", "l": "Jl. A. Yani KM 39"}, {"n": "Pengadilan", "l": "Jl. A. Yani KM 38"}, {"n": "Disnaker Trans", "l": "Jl. A. Yani KM 37"}, {"n": "Terminal Simpang Empat Banjarbaru", "l": "Jl. A. Yani KM 36,5", "x": "Trans Banjarbaru"}, {"n": "Unlam 1", "l": "Jl. A. Yani KM 36"}, {"n": "KM 0 Banjarbaru", "l": "Jl. A. Yani KM 34,5", "x": "Trans Banjarbaru"}, {"n": "STIMIK Banjarbaru B", "l": "Jl. A. Yani KM 33,5"}, {"n": "RO Ulin Pal 33 B", "l": "Jl. A. Yani KM 33"}, {"n": "Arutmin", "l": "Jl. A. Yani KM 32,5"}, {"n": "SDN Brimob", "l": "Jl. A. Yani KM 31"}, {"n": "Bina Putra B", "l": "Jl. A. Yani KM 24"}, {"n": "Masjid Al-Mukarramah", "l": "Jl. A. Yani KM 23,5"}, {"n": "Golf", "l": "Jl. A. Yani KM 23"}, {"n": "Polsek Liang Anggang B", "l": "Jl. A. Yani KM 22,5"}, {"n": "Polda Kalsel", "l": "Jl. A. Yani KM 22"}, {"n": "Timbangan B", "l": "Jl. A. Yani KM 21"}, {"n": "Citra Graha B", "l": "Jl. A. Yani KM 18"}, {"n": "Terminal Gambut Barakat", "l": "Jl. A. Yani KM 17"}, {"n": "Gambut", "l": "Jl. A. Yani KM 15"}, {"n": "Indogrosir", "l": "Jl. A. Yani KM 15"}, {"n": "PT Delta", "l": "Jl. A. Yani KM 13"}, {"n": "Manarap", "l": "Jl. A. Yani KM 8"}, {"n": "Pasar Ahad", "l": "Jl. A. Yani KM 11"}, {"n": "Terminal Induk KM 6", "l": "Jl. A. Yani KM 6", "x": "Trans Banjarmasin"}, {"n": "Dharma Praja", "l": "Jl. A. Yani KM 5,5"}, {"n": "IAIN Antasari", "l": "Jl. A. Yani KM 4,5"}, {"n": "Polresta", "l": "Jl. A. Yani KM 3,5", "x": "Trans Banjarmasin"}, {"n": "RSUD Ulin", "l": "Jl. A. Yani / Jl. Lambung Mangkurat"}, {"n": "Pasar Sudimampir", "l": "Jl. Pangeran Antasari"}, {"n": "Taman Siring 0 Km", "l": "Jl. Jend. Sudirman", "x": "Trans Banjarmasin"}]},
+ {id:'1ev',kode:'1EV',warna:'#0b84c6',dari:'Terminal Gambut Barakat KM 17',ke:'Terminal Induk KM 6 dan Halte Unlam, Banjarbaru',ringkas:'Bus listrik dari Terminal Gambut Barakat ke Terminal Induk KM 6, kembali lewat Gambut Barakat ke Banjarbaru, berputar setelah Halte Unlam, lalu pulang ke Gambut Barakat. Berhenti di halte yang sama dengan Koridor 1A dan 1B.',km:52,waktu:'±90',armada:2,hw:null,jam:'05.45–17.45 WITA',sejak:'1 Oktober 2026',c:[],
+  catatan:'Bus listrik tanpa emisi gas buang. Satu bus beroperasi sejak 1 Oktober 2026, dan dua bus tambahan ditargetkan melayani penumpang mulai Desember 2026. Rute ini untuk sementara; halte yang disinggahi sama dengan halte Koridor 1A dan 1B di ruas KM 6–Gambut Barakat–Unlam.',cc:0,
+  stops:[{n:'Terminal Gambut Barakat',l:'Jl. A. Yani KM 17'},{n:'Gambut A',l:'Jl. A. Yani KM 15'},{n:'Indogrosir',l:'Jl. A. Yani KM 15'},{n:'PT Delta A',l:'Jl. A. Yani KM 13'},{n:'Manarap',l:'Jl. A. Yani KM 8'},{n:'Pasar Ahad',l:'Jl. A. Yani KM 11'},{n:'Terminal Induk KM 6',l:'Jl. A. Yani KM 6, bus berbalik arah',x:'Trans Banjarmasin'},{n:'Kecamatan Kertak Anyar',l:'Jl. A. Yani KM 7'},{n:'PT Delta B',l:'Jl. A. Yani KM 13'},{n:'Universitas N.U',l:'Jl. A. Yani KM 12'},{n:'Gambut B',l:'Jl. A. Yani KM 15'},{n:'Terminal Gambut Barakat',l:'Jl. A. Yani KM 17'},{n:'Citra Graha',l:'Jl. A. Yani KM 18'},{n:'Timbangan',l:'Jl. A. Yani KM 21'},{n:'Carsurin',l:'Jl. A. Yani KM 22'},{n:'Polsek Liang Anggang',l:'Jl. A. Yani KM 22,5'},{n:'Masjid Al Muhtadien',l:'Jl. A. Yani KM 23'},{n:'Air Nav',l:'Jl. A. Yani KM 23,5'},{n:'Bina Putra',l:'Jl. A. Yani KM 24'},{n:'SDN Brimob',l:'Jl. A. Yani KM 31'},{n:'Hajjah Nuriyah',l:'Jl. A. Yani KM 32',x:'Trans Banjarbaru'},{n:'RO Ulin Pal 33',l:'Jl. A. Yani KM 33'},{n:'STIMIK Banjarbaru',l:'Jl. A. Yani KM 33,5'},{n:'Minggu Raya',l:'Jl. A. Yani KM 34,5'},{n:'FK ULM',l:'Jl. A. Yani KM 36'},{n:'Unlam 1',l:'Jl. A. Yani KM 36, bus berputar lalu kembali ke Gambut Barakat'},{n:'KM 0 Banjarbaru',l:'Jl. A. Yani KM 34,5',x:'Trans Banjarbaru'},{n:'STIMIK Banjarbaru B',l:'Jl. A. Yani KM 33,5'},{n:'RO Ulin Pal 33 B',l:'Jl. A. Yani KM 33'},{n:'Arutmin',l:'Jl. A. Yani KM 32,5'},{n:'SDN Brimob',l:'Jl. A. Yani KM 31'},{n:'Bina Putra B',l:'Jl. A. Yani KM 24'},{n:'Masjid Al-Mukarramah',l:'Jl. A. Yani KM 23,5'},{n:'Golf',l:'Jl. A. Yani KM 23'},{n:'Polsek Liang Anggang B',l:'Jl. A. Yani KM 22,5'},{n:'Polda Kalsel',l:'Jl. A. Yani KM 22'},{n:'Timbangan B',l:'Jl. A. Yani KM 21'},{n:'Citra Graha B',l:'Jl. A. Yani KM 18'},{n:'Terminal Gambut Barakat',l:'Jl. A. Yani KM 17, akhir perjalanan'}]},
+ {id:'2',kode:'2',warna:'#7b3fbf',dari:'Taman Siring 0 Km',ke:'Kawasan Perkantoran Pemprov Kalsel, Banjarbaru',ringkas:'Lewat Jl. A. Yani sampai Kertak Anyar, lalu menuju kawasan perkantoran Pemprov di Jl. Trikora, Banjarbaru.',km:42,waktu:80,armada:5,hw:null,jam:'05.50–17.10 WITA',sejak:'2 April 2026',c:[],
+  catatan:'Dilayani 5 bus diesel baru berwarna biru. Berangkat dari dua ujung: Taman Siring 0 Km dan Kantor Gubernur. Berbagi ruas Taman Siring 0 Km–Terminal Induk KM 6 dengan Koridor 1A dan 1B. Arah pulang (Presisi–Siring) sekitar 44 km, 64 menit.',
+  stops:[{"n": "Taman Siring 0 Km", "l": "Jl. Jend. Sudirman", "x": "Trans Banjarmasin"}, {"n": "RSUD Ulin", "l": "Jl. A. Yani / Jl. Lambung Mangkurat"}, {"n": "RS Bhayangkara", "l": "Jl. A. Yani KM 3,5"}, {"n": "Jasa Raharja", "l": "Jl. A. Yani KM 4"}, {"n": "Dekranasda Kalsel Pal 5", "l": "Jl. A. Yani KM 5", "x": "Trans Banjarmasin"}, {"n": "Terminal Induk KM 6", "l": "Jl. A. Yani KM 6", "x": "Trans Banjarmasin"}, {"n": "Kecamatan Kertak Anyar", "l": "Jl. A. Yani KM 7"}, {"n": "Sarana Prima Lestari", "l": null}, {"n": "Simpang Peramuan", "l": null}, {"n": "Simpang Karya Bhakti", "l": null}, {"n": "Simpang Sidomulyo Raya", "l": null}, {"n": "Simpang Kenanga", "l": null}, {"n": "SMPN 14 Banjarbaru", "l": null}, {"n": "STIE Pancasetia", "l": null}, {"n": "RS Idaman Banjarbaru", "l": "Jl. Trikora, Banjarbaru"}, {"n": "Komplek Disabilitas", "l": null}, {"n": "Kantor BPOM", "l": "Jl. Trikora / Perkantoran Pemprov"}, {"n": "Sekretaris Daerah", "l": "Kawasan Perkantoran Pemprov Kalsel"}, {"n": "Pengadilan Tinggi", "l": "Jl. Trikora, Banjarbaru"}, {"n": "Presisi (Perkantoran Pemprov Kalsel)", "l": "Kawasan Perkantoran Pemprov Kalsel"}]},
+ {id:'3',kode:'3',warna:'#0f9488',dari:'Terminal Induk KM 6',ke:'Halte Masjid Al Mukarram, Anjir Muara',ringkas:'Banjarmasin (Pramuka, Sultan Adam, Kayu Tangi) ke Handil Bakti dan Anjir Muara, Barito Kuala.',km:30,waktu:61,armada:14,hw:null,jam:'05.00–19.30 WITA',sejak:'1 Februari 2022',c:[],
+  catatan:'Koridor pertama yang beroperasi, pada 1 Februari 2022. Arah pulang sekitar 30 km, 63 menit.',
+  stops:[{"n": "Terminal Induk KM 6", "l": "Jl. A. Yani KM 6", "x": "Trans Banjarmasin"}, {"n": "Universitas Sari Mulia", "l": "Jl. Pramuka"}, {"n": "Komplek Smanda", "l": "Jl. Pramuka"}, {"n": "Pramuka Plaza Futsal", "l": "Jl. Pramuka"}, {"n": "Pengembangan", "l": "Jl. Veteran / Jl. Pengembangan"}, {"n": "Banua Anyar", "l": "Jl. Pangeran Hidayatullah"}, {"n": "Simpang 4 Sundai", "l": "Jl. Sultan Adam"}, {"n": "Disdukcapil", "l": "Jl. Sultan Adam"}, {"n": "UNISKA", "l": "Jl. Adhyaksa / Kayutangi"}, {"n": "Masjid Hasanuddin Madjedi", "l": "Jl. Brigjen H. Hasan Basri"}, {"n": "Simpang Gusti", "l": "Jl. Brigjen H. Hasan Basri"}, {"n": "RSUD Dr. H. Moch. Ansari Saleh", "l": "Jl. Brigjen H. Hasan Basri"}, {"n": "Kebun Jeruk", "l": "Jl. Trans Kalimantan, Handil Bakti"}, {"n": "Griya Permata", "l": "Jl. Trans Kalimantan, Handil Bakti"}, {"n": "Persada Raya 3", "l": "Jl. Trans Kalimantan, Handil Bakti"}, {"n": "Masjid Jami Al-Mushallun", "l": "Jl. Trans Kalimantan, Alalak"}, {"n": "Olala", "l": "Jl. Trans Kalimantan"}, {"n": "Balai Latihan Masyarakat", "l": "Jl. Trans Kalimantan"}, {"n": "UMB Karsayuda", "l": "Jl. Trans Kalimantan, Anjir Muara"}, {"n": "Batola", "l": null}, {"n": "GIBS", "l": "Jl. Trans Kalimantan, Anjir Muara"}, {"n": "Desa Beringin", "l": "Jl. Trans Kalimantan, Anjir Muara"}, {"n": "Masjid Al Fattah", "l": "Jl. Trans Kalimantan, Anjir Muara"}, {"n": "Kec. Anjirmuara", "l": "Jl. Trans Kalimantan, Anjir Muara"}, {"n": "Masjid Al Mukarram", "l": "Jl. Trans Kalimantan, Anjir Muara"}]},
+ {id:'4',kode:'4',warna:'#9b5a1a',dari:'Terminal Gambut Barakat KM 17',ke:'Terminal H. Sumarsono, Pelaihari',ringkas:'Lewat Liang Anggang, Bati-Bati, dan Tambang Ulang menuju Pelaihari, Tanah Laut.',km:43,waktu:73,armada:12,hw:null,jam:'04.45–19.30 WITA',sejak:'17 April 2022',c:[],
+  catatan:'Arah pulang (Pelaihari–Gambut Barakat) sekitar 43 km, 72 menit.',
+  stops:[{"n": "Terminal Gambut Barakat", "l": "Jl. A. Yani KM 17"}, {"n": "Citra Graha", "l": "Jl. A. Yani KM 18"}, {"n": "Kelurahan Landasan Ulin Selatan", "l": "Jl. A. Yani, Liang Anggang"}, {"n": "SDN Landasan Ulin Selatan", "l": "Jl. A. Yani, Liang Anggang"}, {"n": "Mesjid Nurul Huda", "l": "Jl. A. Yani, Landasan Ulin"}, {"n": "Langgar Kuning Pembataan", "l": "Jl. A. Yani, Liang Anggang"}, {"n": "SDN Pandahan 2", "l": "Jl. A. Yani, Pandahan, Bati-Bati"}, {"n": "MTs Darul Amanah", "l": "Jl. A. Yani, Bati-Bati"}, {"n": "Kantor Desa Liang Anggang", "l": "Jl. A. Yani, Liang Anggang"}, {"n": "Indofood Permai", "l": "Jl. A. Yani, Bati-Bati"}, {"n": "PT Sinar Nusantara Industries", "l": "Jl. A. Yani, Bati-Bati"}, {"n": "PT Indofood", "l": null}, {"n": "SMA Negeri 1 Bati - Bati", "l": "Jl. A. Yani, Bati-Bati"}, {"n": "Kantor Desa Nusa Indah", "l": "Jl. A. Yani, Nusa Indah, Bati-Bati"}, {"n": "PT Japfa Comfeed Indonesia", "l": "Jl. A. Yani, Bati-Bati"}, {"n": "PT. Ciomas Adisatwa", "l": "Jl. A. Yani, Bati-Bati"}, {"n": "Kantor Kecamatan Bati - Bati", "l": "Jl. A. Yani, Bati-Bati"}, {"n": "Kantor Desa Banua Raya", "l": "Jl. A. Yani, Banua Raya"}, {"n": "Gunung Raja", "l": "Jl. A. Yani, Gunung Raja"}, {"n": "Kantor Desa Pulau Sari", "l": "Jl. A. Yani, Pulau Sari"}, {"n": "Polsek Tambang Ulang", "l": "Jl. A. Yani, Tambang Ulang"}, {"n": "Masjid Riyadhotus Sholihin", "l": "Jl. A. Yani, Tambang Ulang"}, {"n": "Mesjid Tambang Ulang", "l": "Jl. A. Yani, Tambang Ulang"}, {"n": "PTPN", "l": null}, {"n": "Terminal H. Sumarsono", "l": "Pelaihari, Kab. Tanah Laut"}]}
+];
+const J={"1a": {"u": "TB.IA", "w": 13, "d": [{"a": "Terminal Gambut Barakat KM 17", "r": [["04.45", "04.57", "05.09", "05.21", "05.33", "05.45", "05.57", "06.09", "06.21", "06.33", "06.45", "06.57", "07.09", "07.21", "07.33", "07.45", "07.57", "08.09", "08.21", "08.33", "08.45"], ["09.05", "09.25", "09.45", "10.05", "10.25", "10.45", "11.05", "11.25", "11.45", "12.05", "12.25", "12.45", "13.05", "13.25", "13.45", "14.05", "14.25", "14.45", "15.05", "15.20", "15.35"], ["15.50", "16.05", "16.20", "16.35", "16.50", "17.05", "17.20", "17.35", "17.50", "18.05", "18.20", "18.35", "18.50", "19.05", "19.20", "19.35"]]}], "hw": "12 menit pagi, 20 menit siang, 15 menit sore"}, "1b": {"u": "TB.IB", "w": 13, "d": [{"a": "Terminal Gambut Barakat KM 17", "r": [["04.45", "05.00", "05.12", "05.24", "05.36", "05.48", "06.00", "06.12", "06.24", "06.36", "06.48", "07.00", "07.12", "07.24", "07.36", "07.48", "08.00", "08.12", "08.24", "08.36", "08.48"], ["09.08", "09.28", "09.48", "10.08", "10.28", "10.48", "11.08", "11.28", "11.48", "12.08", "12.28", "12.48", "13.08", "13.28", "13.48", "14.08", "14.28", "14.43", "14.58", "15.13", "15.28"], ["15.43", "15.58", "16.13", "16.28", "16.43", "16.58", "17.13", "17.28", "17.43", "17.58", "18.13", "18.28", "18.43", "18.58", "19.13", "19.30"]]}], "hw": "12 menit pagi, 20 menit siang, 15 menit sore"}, "1ev": {"u": "TB.EV", "d": [{"a": "Terminal Gambut Barakat KM 17", "r": [["05.45"], ["09.30"], ["14.00"], ["17.45"]]}], "hw": "4 keberangkatan per hari"}, "2": {"u": "TB.II", "d": [{"a": "Taman Siring 0 Km", "r": [["05.50", "06.00", "06.15", "06.30", "06.45"], ["10.00", "11.00", "12.10", "12.30", "12.50"], ["14.20", "14.50", "15.00", "15.20", "15.50"]]}, {"a": "Kantor Gubernur (Perkantoran Pemprov)", "r": [["07.10", "07.20", "07.35", "07.50", "08.05"], ["11.20", "12.20", "13.20", "13.50", "14.10"], ["15.40", "16.10", "16.20", "16.40", "17.10"]]}], "hw": "tidak tetap, 10–70 menit"}, "3": {"u": "TB.III", "d": [{"a": "Terminal Induk KM 6", "r": [["05.00", "05.12", "05.24", "05.36", "05.48", "06.00", "06.12", "06.24", "06.36", "06.48", "07.00", "07.12", "07.24", "07.36"], ["07.48", "08.03", "08.18", "08.33", "08.48", "09.03", "09.18", "09.33", "09.48", "10.03", "10.18", "10.38", "10.58", "11.18"], ["11.38", "11.58", "12.18", "12.38", "12.58", "13.18", "13.38", "13.58", "14.18", "14.38", "14.58", "15.18", "15.38", "15.53"], ["16.08", "16.23", "16.38", "16.53", "17.08", "17.23", "17.38", "17.53", "18.08", "18.23", "18.38", "18.53", "19.08", "19.30"]]}], "hw": "12 menit pagi, 15–20 menit siang dan sore"}, "4": {"u": "TB.IV", "w": 8, "d": [{"a": "Terminal Gambut Barakat KM 17", "r": [["04.45", "05.00", "05.15", "05.30", "05.45", "06.00", "06.15", "06.30", "06.45", "07.00", "07.15", "07.30", "07.45", "08.00"], ["08.30", "09.00", "09.35", "10.10", "10.45", "11.20", "11.55", "12.30", "13.05", "13.40", "14.15", "14.50", "15.25", "16.00"], ["16.15", "16.30", "16.45", "17.00", "17.15", "17.30", "17.45", "18.00", "18.15", "18.30", "18.45", "19.00", "19.15", "19.30"]]}], "hw": "15 menit pagi dan sore, sekitar 35 menit siang"}};
+const P=[
+ {t:'24 November 2026',j:'Dua bus listrik tambahan masuk uji coba',b:'Dinas Perhubungan Provinsi Kalimantan Selatan menambah dua bus listrik. Setelah uji coba, keduanya ditargetkan melayani penumpang mulai Desember 2026 sehingga total ada tiga bus listrik di lintas Banjarmasin–Banjarbaru.',s:'Radar Banjarmasin',u:'https://radarbanjarmasin.jawapos.com/banua/2611240023/bus-listrik-trans-banjarbakula-segera-bertambah-dua-armada-masuk-uji-coba'},
+ {t:'November 2026',j:'Usulan rute baru untuk 2027',b:'Rute yang diusulkan: Nusa Indah atau Bati-Bati–Bangkal–Simpang Empat Banjarbaru–Martapura, serta Sungai Lulut–Martapura Lama. Statusnya masih usulan.',s:'ANTARA Kalsel',u:'https://kalsel.antaranews.com/berita/546687/trans-banjarbakula-solusi-hemat-mobilitas-warga'},
+ {t:'Oktober 2026',j:'Koridor 2 mendapat lima bus tambahan',b:'Penambahan bus menaikkan kapasitas tempat duduk Koridor 2 sekitar 12,3% dibanding September 2026.',s:'ANTARA Kalsel',u:'https://kalsel.antaranews.com/berita/546687/trans-banjarbakula-solusi-hemat-mobilitas-warga'},
+ {t:'1 Oktober 2026',j:'Bus listrik pertama mulai melayani penumpang',b:'Bus listrik pertama Trans Banjarbakula beroperasi dengan tarif yang sama, Rp5.000 sekali naik.',s:'Radar Banjarmasin',u:'https://radarbanjarmasin.jawapos.com/banua/2611240023/bus-listrik-trans-banjarbakula-segera-bertambah-dua-armada-masuk-uji-coba'}
+];
+const F=[
+ ['Berapa tarif Trans Banjarbakula?','Rp5.000 sekali naik untuk semua koridor. Pelajar, lansia di atas 60 tahun, dan penyandang disabilitas membayar Rp2.000 setelah mendaftar.'],
+ ['Apakah bisa bayar tunai?','Tidak. Pembayaran memakai kartu uang elektronik (e-Money, Flazz, TapCash, BRIZZI) atau QRIS. Pengemudi tidak menerima uang tunai.'],
+ ['Apa itu Tarif Papadaan?','Tarif terintegrasi dengan Trans Banjarmasin. Jika Anda pindah bus antara Trans Banjarbakula dan Trans Banjarmasin dalam 90 menit, cukup bayar satu kali.'],
+ ['Jam berapa bus beroperasi?','Keberangkatan pertama pukul 04.45 WITA (Koridor 1A, 1B, dan 4) atau 05.00 WITA (Koridor 3), dan terakhir sekitar 19.30 WITA. Koridor 2 berangkat 05.50–17.10 WITA, sedangkan bus listrik 1EV berangkat empat kali sehari. Lihat jadwal lengkap di halaman tiap koridor.'],
+ ['Apakah ada bus khusus perempuan?','Ada. Pada jadwal Instagram resmi, unit TB.IA.13 (Koridor 1A), TB.IB.13 (Koridor 1B), dan TB.IV.08 (Koridor 4) ditandai sebagai bus khusus perempuan.'],
+ ['Bagaimana cara mendapatkan tarif khusus Rp2.000?','Penumpang yang berhak perlu mendaftar terlebih dahulu. <span class="cek">Tempat dan syarat pendaftaran menunggu data Dinas.</span>'],
+ ['Apa yang tidak boleh dilakukan di dalam bus?','Makan dan minum, membawa hewan peliharaan, berdiri menghalangi jendela, dan menahan pintu otomatis.'],
+ ['Ke mana saya menyampaikan keluhan atau melaporkan barang tertinggal?','Hubungi Dinas Perhubungan Provinsi Kalimantan Selatan melalui kanal di bagian Kontak di bawah halaman ini.']
+];
+const W=[['Banjarbaru',31.34],['Kabupaten Banjar',26.94],['Tanah Laut',16.57],['Banjarmasin',15.76],['Barito Kuala',9.39]];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mark=(v,on)=>on?`<span class="cek" title="Data sementara, perlu konfirmasi">${esc(v)}</span>`:esc(v);
+const val=(k,key,v)=>v==null?'<span class="cek">menunggu data</span>':mark(v,k.c.includes(key));
+const num=n=>n.toLocaleString('id-ID');
+const nh=k=>k.stops.length?new Set(k.stops.map(s=>s.n)).size:null;
+const badge=k=>`<span class="badge" style="background:${k.warna};color:${k.tx||'#fff'}">${esc(k.kode)}</span>`;
+
+$('#kgrid').innerHTML=K.map(k=>`<a class="kcard" href="#koridor-${k.id}">
+  ${badge(k)}
+  <h3>${esc(k.dari)} → ${mark(k.ke,k.c.includes('ke'))}</h3>
+  <p class="mut">${esc(k.ringkas)}</p>
+  <dl><div><dt>Panjang</dt><dd>${val(k,'km',k.km==null?null:k.km+' km')}</dd></div><div><dt>Halte</dt><dd>${val(k,'halte',nh(k))}</dd></div><div><dt>Waktu tempuh</dt><dd>${val(k,'waktu',k.waktu==null?null:k.waktu+' menit')}</dd></div></dl>
+  <span class="more">Lihat rute dan halte</span>
+</a>`).join('');
+
+$('#plist').innerHTML=P.map(p=>`<article class="pitem"><time>${esc(p.t)}</time><div><h3>${esc(p.j)}</h3><p>${esc(p.b)}</p><a class="small mut" href="${esc(p.u)}">Sumber: ${esc(p.s)}</a></div></article>`).join('');
+$('#faqs').innerHTML=F.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('');
+$('#bars').innerHTML=W.map(([n,v])=>`<div class="bar"><span>${esc(n)}</span><i style="width:${(v/W[0][1]*100).toFixed(1)}%"></i><b>${num(v)}%</b></div>`).join('');
+
+const idx=[];
+const add=(n,k)=>{let e=idx.find(x=>x.n===n);if(!e){e={n,ks:[]};idx.push(e)}if(!e.ks.includes(k))e.ks.push(k)};
+K.forEach(k=>{k.stops.forEach(s=>add(s.n,k));if(!k.noIdx){add(k.dari,k);add(k.ke,k)}});
+const q=$('#q'),hasil=$('#hasil');
+const cari=()=>{const t=q.value.trim().toLowerCase();if(!t){hasil.hidden=true;return}
+  const r=idx.filter(e=>e.n.toLowerCase().includes(t));
+  hasil.innerHTML=r.length?r.slice(0,8).map(e=>`<li><span>${esc(e.n)}</span><span class="bs">${e.ks.map(k=>`<a href="#koridor-${k.id}" aria-label="Koridor ${esc(k.kode)}">${badge(k)}</a>`).join('')}</span></li>`).join(''):`<li><span class="mut">Belum ada halte bernama “${esc(q.value.trim())}” di data sementara.</span></li>`;
+  hasil.hidden=false};
+q.addEventListener('input',cari);
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';hasil.hidden=true}});
+document.addEventListener('click',e=>{if(!e.target.closest('.cari')&&!e.target.closest('.chips'))hasil.hidden=true});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{q.value=b.dataset.q;cari();q.focus()}));
+
+const tb=$('#tanda');let on=true;
+try{if(localStorage.getItem('tbk-tanda')==='0')on=false}catch(e){}
+const setT=()=>{document.body.classList.toggle('tanda',on);tb.setAttribute('aria-pressed',String(on));tb.textContent=on?'Sembunyikan tanda data sementara':'Tampilkan tanda data sementara'};
+tb.addEventListener('click',()=>{on=!on;setT();try{localStorage.setItem('tbk-tanda',on?'1':'0')}catch(e){}});
+setT();
+
+const toM=t=>{const[h,m]=t.split('.').map(Number);return h*60+m};
+const nowM=()=>{const d=new Date();return d.getHours()*60+d.getMinutes()};
+const nextOf=(d,n=3)=>{const all=d.r.flat().sort((a,b)=>toM(a)-toM(b));const m=nowM();const i=all.findIndex(t=>toM(t)>=m);return i<0?{done:true,first:all[0]}:{list:all.slice(i,i+n),wait:toM(all[i])-m}};
+const lagi=w=>w===0?'berangkat sekarang':w<60?w+' menit lagi':Math.floor(w/60)+' jam '+(w%60)+' menit lagi';
+const jadwal=k=>{const j=J[k.id];if(!j)return '<p><span class="cek">Jadwal belum tersedia.</span></p>';
+  return j.d.map(d=>{const nx=nextOf(d);const rows=Math.max(...d.r.map(r=>r.length));
+    let body='';for(let i=0;i<rows;i++){const w=j.w===i+1;body+=`<tr${w?' class="pr"':''}><td>${esc(j.u)}.${String(i+1).padStart(2,'0')}${w?' <small>khusus perempuan</small>':''}</td>${d.r.map(r=>`<td>${r[i]?esc(r[i]):''}</td>`).join('')}</tr>`}
+    return `<div class="jd"><p class="jfrom">Dari <b>${esc(d.a)}</b></p>
+      <div class="nx">${nx.done?`Layanan hari ini sudah selesai. Keberangkatan pertama besok pukul <b>${esc(nx.first)}</b>.`:`Berikutnya <b>${esc(nx.list[0])}</b> <span>(${lagi(nx.wait)})</span>${nx.list.length>1?`<small>Lalu ${nx.list.slice(1).map(esc).join(', ')}</small>`:''}`}</div>
+      <div class="scroll"><table class="jt"><thead><tr><th>Unit</th>${d.r.map((_,i)=>`<th>Ritase ${i+1}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div></div>`}).join('')+`<p class="small mut">Selang antarbus: ${esc(j.hw)}. Jadwal dari Instagram resmi Trans Banjarbakula; hitungan "berikutnya" memakai jam di perangkat Anda.</p>`};
+const board=()=>{const el=$('#board');if(!el)return;el.innerHTML=K.filter(k=>J[k.id]).flatMap(k=>J[k.id].d.map(d=>{const nx=nextOf(d);return `<a class="brow" href="#koridor-${k.id}">${badge(k)}<span class="bfrom">dari ${esc(d.a)}</span><span class="bnext">${nx.done?'Selesai hari ini':`<b>${esc(nx.list[0])}</b> <small>${lagi(nx.wait)}</small>`}</span></a>`})).join('')};
+board();const tick=setInterval(()=>{board();const h=location.hash.slice(1);const k=K.find(x=>'koridor-'+x.id===h);if(k)document.querySelectorAll('.nx').forEach((n,i)=>{const d=J[k.id].d[i];const nx=nextOf(d);n.innerHTML=nx.done?`Layanan hari ini sudah selesai. Keberangkatan pertama besok pukul <b>${esc(nx.first)}</b>.`:`Berikutnya <b>${esc(nx.list[0])}</b> <span>(${lagi(nx.wait)})</span>${nx.list.length>1?`<small>Lalu ${nx.list.slice(1).map(esc).join(', ')}</small>`:''}`})},30000);
+const home=$('#home'),det=$('#detail');
+const renderDet=k=>{
+  const n=k.stops.length;
+  const stops=n?`<ol class="strip" style="--kc:${k.warna}">${k.stops.map(s=>`<li>${mark(s.n,s.c)}${s.l?`<small>${esc(s.l)}</small>`:''}${s.x?`<small>Transit: ${mark(s.x,s.xc)}</small>`:''}</li>`).join('')}</ol>
+    <p class="small mut">Urutan halte arah berangkat menurut survei dinamis Oktober 2026.</p>`
+    :`<p><span class="cek">Daftar halte koridor ini menunggu data Dinas.</span></p>`;
+  const lain=K.filter(x=>x!==k).map(x=>`<li><a href="#koridor-${x.id}" aria-label="Koridor ${esc(x.kode)}">${badge(x)}</a></li>`).join('');
+  det.innerHTML=`<section class="dhead band"><div class="wrap">
+    <a class="back" href="#koridor">← Semua koridor</a><br>${badge(k)}
+    <h1>${esc(k.dari)} → ${mark(k.ke,k.c.includes('ke'))}</h1>
+    <p class="lead">${esc(k.ringkas)}</p>
+    <div class="kf">
+      <div><span>Panjang rute, arah berangkat</span><b>${val(k,'km',k.km==null?null:k.km+' km')}</b></div>
+      <div><span>Jumlah halte</span><b>${val(k,'halte',nh(k))}</b></div>
+      <div><span>Waktu tempuh</span><b>${val(k,'waktu',k.waktu==null?null:k.waktu+' menit')}</b></div>
+      <div><span>Armada beroperasi</span><b>${val(k,'armada',typeof k.armada==='number'?k.armada+' bus':k.armada)}</b></div>
+      <div><span>Keberangkatan pertama–terakhir</span><b>${val(k,'jam',k.jam)}</b></div>
+    </div></div></section>
+    <section class="band"><div class="wrap dgrid">
+      <div><h2>Urutan halte</h2>${stops}</div>
+      <div>
+        <h2>Jadwal keberangkatan</h2>${jadwal(k)}
+        <h2 style="margin-top:32px">Catatan layanan</h2>
+        <div class="callout">${mark(k.catatan,k.cc)}</div>
+        <p><b>Tarif:</b> Rp5.000 sekali naik, Rp2.000 untuk penumpang tarif khusus. Pembayaran nontunai.</p>
+        <h3 style="margin-top:28px">Koridor lain</h3><ul class="olist">${lain}</ul>
+      </div>
+    </div></section>`;
+};
+const route=()=>{
+  const h=decodeURIComponent(location.hash.slice(1));
+  const k=K.find(x=>'koridor-'+x.id===h);
+  if(k){renderDet(k);home.hidden=true;det.hidden=false;window.scrollTo(0,0);document.title='Koridor '+k.kode+' · Info Trans Banjarbakula'}
+  else{const was=home.hidden;det.hidden=true;home.hidden=false;document.title='Info Trans Banjarbakula';
+    const el=h&&document.getElementById(h);if(el)requestAnimationFrame(()=>el.scrollIntoView({behavior:was?'auto':'smooth'}))}
+};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
